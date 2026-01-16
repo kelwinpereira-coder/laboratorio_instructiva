@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFix Assistência | Conserto de Celulares, TVs e Notebooks</title>
+  <meta name="description" content="Assistência técnica especializada em celulares, TVs e notebooks. Orçamento grátis pelo WhatsApp, atendimento rápido e garantia de 90 dias.">
+  <meta name="keywords" content="assistência técnica, conserto celular, conserto TV, conserto notebook, tela quebrada, orçamento grátis">
+  <meta name="author" content="TechFix Assistência">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="TechFix Assistência | Conserto Rápido de Eletrônicos">
+  <meta property="og:description" content="Orçamento grátis pelo WhatsApp. Atendimento rápido e garantia de 90 dias em celulares, TVs e notebooks.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="theme-color" content="#1e6cc6">
+
+  <style>
+    /* ============================================
+       CSS RESET E VARIÁVEIS
+       ============================================ */
+    :root {
+      --primary: #1e6cc6;
+      --primary-dark: #1557a0;
+      --primary-light: #e8f2fc;
+      --secondary: #2d3748;
+      --text: #1a202c;
+      --text-muted: #64748b;
+      --background: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --success: #22c55e;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #128c7e;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --transition: 150ms ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+    
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--background);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font: inherit; border: none; background: none; }
+    ul, ol { list-style: none; }
+
+    /* ============================================
+       LAYOUT E CONTAINERS
+       ============================================ */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 1.5rem; }
+    }
+
+    section { padding: 3rem 0; }
+    @media (min-width: 768px) { section { padding: 4rem 0; } }
+
+    /* ============================================
+       TIPOGRAFIA
+       ============================================ */
+    h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; color: var(--secondary); }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 1rem; }
+    h3 { font-size: 1.25rem; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-title h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ============================================
+       BOTÕES
+       ============================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      transition: all var(--transition);
+      text-align: center;
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: white;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-lg {
+      padding: 1rem 2rem;
+      font-size: 1.125rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* ============================================
+       HEADER E NAVEGAÇÃO
+       ============================================ */
+    .header {
+      position: sticky;
+      top: 0;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .nav {
+        display: flex;
+        gap: 2rem;
+      }
+    }
+
+    .nav a {
+      color: var(--text);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .header-cta {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .header-cta {
+        display: flex;
+      }
+    }
+
+    .mobile-menu-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-menu-btn { display: none; }
+    }
+
+    .mobile-menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      transition: all var(--transition);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-nav.active { display: block; }
+
+    .mobile-nav a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+    }
+
+    .mobile-nav a:hover { background: var(--surface); }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--background) 100%);
+      padding: 3rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding: 4rem 0; }
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--success);
+      color: white;
+      padding: 0.375rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1.125rem;
+      margin-bottom: 1.5rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 480px) {
+      .hero-cta {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    .hero-features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .hero-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .hero-feature svg {
+      color: var(--success);
+      flex-shrink: 0;
+    }
+
+    /* ============================================
+       CARDS E GRID
+       ============================================ */
+    .card {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      transition: all var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(1, 1fr);
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(1, 1fr);
+    }
+
+    @media (min-width: 640px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* ============================================
+       SEÇÃO: PROBLEMAS COMUNS
+       ============================================ */
+    .problems { background: var(--surface); }
+
+    .problem-card {
+      text-align: center;
+    }
+
+    .problem-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: var(--primary);
+    }
+
+    .problem-card h3 { margin-bottom: 0.5rem; }
+    .problem-card p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 0.9375rem;
+    }
+
+    /* ============================================
+       SEÇÃO: SERVIÇOS
+       ============================================ */
+    .service-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .service-content h3 { margin-bottom: 0.25rem; }
+    .service-content p {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-tag {
+      display: inline-block;
+      background: var(--success);
+      color: white;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* ============================================
+       SEÇÃO: CONFIANÇA
+       ============================================ */
+    .trust { background: var(--secondary); color: white; }
+    .trust h2 { color: white; }
+    .trust .section-title p { color: rgba(255, 255, 255, 0.7); }
+
+    .trust-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    .trust-card:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .trust-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .trust-card h3 { color: white; margin-bottom: 0.5rem; }
+    .trust-card p { color: rgba(255, 255, 255, 0.8); font-size: 0.9375rem; }
+
+    /* ============================================
+       SEÇÃO: DEPOIMENTOS
+       ============================================ */
+    .testimonials { background: var(--surface); }
+
+    .testimonial-card {
+      position: relative;
+    }
+
+    .testimonial-stars {
+      color: var(--warning);
+      margin-bottom: 0.75rem;
+      display: flex;
+      gap: 0.125rem;
+    }
+
+    .testimonial-text {
+      font-size: 0.9375rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .testimonial-device {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================
+       SEÇÃO: FAQ
+       ============================================ */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: 0.5rem 0;
+    }
+
+    .faq-question svg {
+      transition: transform var(--transition);
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+
+    .faq-question.active svg { transform: rotate(180deg); }
+
+    .faq-answer {
+      display: none;
+      padding: 0.5rem 0 1rem;
+      color: var(--text-muted);
+    }
+
+    .faq-answer.active { display: block; }
+
+    /* ============================================
+       SEÇÃO: FORMULÁRIO
+       ============================================ */
+    .quote-section { background: var(--primary-light); }
+
+    .quote-form-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+      color: var(--secondary);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      background: var(--background);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 108, 198, 0.15);
+    }
+
+    .form-textarea { resize: vertical; min-height: 100px; }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .form-error {
+      font-size: 0.75rem;
+      color: var(--error);
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .form-error.active { display: block; }
+
+    .form-group.has-error .form-input,
+    .form-group.has-error .form-select,
+    .form-group.has-error .form-textarea {
+      border-color: var(--error);
+    }
+
+    .honeypot { position: absolute; left: -9999px; }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      background: var(--secondary);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 3rem 0 1.5rem;
+    }
+
+    .footer-content {
+      display: grid;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .footer h3 {
+      color: white;
+      margin-bottom: 1rem;
+      font-size: 1.125rem;
+    }
+
+    .footer p { margin-bottom: 0.5rem; }
+
+    .footer a {
+      color: rgba(255, 255, 255, 0.8);
+      transition: color var(--transition);
+    }
+
+    .footer a:hover { color: white; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ============================================
+       BOTÃO FLUTUANTE WHATSAPP
+       ============================================ */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 60px;
+      height: 60px;
+      background: var(--whatsapp);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+      transition: all var(--transition);
+      animation: pulse 2s infinite;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.5);
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.6); }
+    }
+
+    /* ============================================
+       ÍCONES SVG INLINE
+       ============================================ */
+    .icon { width: 24px; height: 24px; }
+    .icon-sm { width: 20px; height: 20px; }
+    .icon-lg { width: 32px; height: 32px; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="#" class="logo" id="businessName">TechFix Assistência</a>
+        
+        <nav class="nav">
+          <a href="#problemas">Problemas</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#orcamento">Orçamento</a>
+          <a href="#faq">Dúvidas</a>
+        </nav>
+
+        <a href="#" class="btn btn-whatsapp header-cta" id="headerWhatsApp">
+          <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav">
+        <a href="#problemas">Problemas</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#orcamento">Orçamento</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#" class="btn btn-whatsapp btn-block" id="mobileWhatsApp" style="margin-top: 1rem;">
+          <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">
+          <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <span id="warrantyBadge">90</span> dias de garantia
+        </span>
+        
+        <h1>Seu aparelho quebrou?<br>A gente conserta rápido!</h1>
+        
+        <p class="hero-subtitle">
+          Assistência técnica especializada em <strong>celulares, TVs e notebooks</strong> em <span id="heroCity">São Paulo</span>. Orçamento grátis pelo WhatsApp.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#" class="btn btn-whatsapp btn-lg" id="heroWhatsApp">
+            <svg class="icon" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Pedir Orçamento Grátis
+          </a>
+          <a href="#orcamento" class="btn btn-outline btn-lg">Ver Formulário</a>
+        </div>
+
+        <div class="hero-features">
+          <div class="hero-feature">
+            <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Atendimento rápido</span>
+          </div>
+          <div class="hero-feature">
+            <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Orçamento sem compromisso</span>
+          </div>
+          <div class="hero-feature">
+            <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Técnico especializado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problemas Comuns -->
+  <section class="problems" id="problemas">
+    <div class="container">
+      <div class="section-title">
+        <h2>Problemas que Resolvemos</h2>
+        <p>Consertamos os problemas mais comuns com rapidez e qualidade</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card problem-card">
+          <div class="problem-icon">
+            <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <h3>Celular com tela quebrada</h3>
+          <p>Troca de tela, display, touch. Celular que caiu na água ou não liga.</p>
+          <a href="#" class="btn btn-whatsapp btn-block problem-whatsapp" data-problem="tela de celular quebrada">
+            <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+
+        <div class="card problem-card">
+          <div class="problem-icon">
+            <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3>TV não liga ou sem imagem</h3>
+          <p>TV com tela preta, sem som, listras na tela ou problemas na fonte.</p>
+          <a href="#" class="btn btn-whatsapp btn-block problem-whatsapp" data-problem="TV não liga ou sem imagem">
+            <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+
+        <div class="card problem-card">
+          <div class="problem-icon">
+            <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3>Notebook lento ou não liga</h3>
+          <p>Notebook travando, bateria viciada, tela quebrada ou não carrega.</p>
+          <a href="#" class="btn btn-whatsapp btn-block problem-whatsapp" data-problem="notebook lento ou não liga">
+            <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section class="services" id="servicos">
+    <div class="container">
+      <div class="section-title">
+        <h2>Nossos Serviços</h2>
+        <p>Conserto rápido e com garantia para seus aparelhos</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card service-card">
+          <div class="service-icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="service-content">
+            <h3>Celulares</h3>
+            <p>Troca de tela, bateria, conector de carga, reparo em placa.</p>
+            <span class="service-tag">Mais procurado</span>
+          </div>
+        </div>
+
+        <div class="card service-card">
+          <div class="service-icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="service-content">
+            <h3>TVs</h3>
+            <p>Reparo de fonte, backlight, placa principal, tela danificada.</p>
+            <span class="service-tag">Todas as marcas</span>
+          </div>
+        </div>
+
+        <div class="card service-card">
+          <div class="service-icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="service-content">
+            <h3>Notebooks</h3>
+            <p>Formatação, troca de HD/SSD, tela, teclado, bateria.</p>
+            <span class="service-tag">Rápido</span>
+          </div>
+        </div>
+
+        <div class="card service-card">
+          <div class="service-icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div class="service-content">
+            <h3>Outros Eletrônicos</h3>
+            <p>Tablets, videogames, caixas de som e outros aparelhos.</p>
+            <span class="service-tag">Consulte</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confiança -->
+  <section class="trust">
+    <div class="container">
+      <div class="section-title">
+        <h2>Por que escolher a gente?</h2>
+        <p>Qualidade, rapidez e transparência no seu conserto</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card trust-card">
+          <div class="trust-icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3><span id="warrantyTrust">90</span> dias de garantia</h3>
+          <p>Todos os serviços têm garantia. Se der problema, a gente resolve.</p>
+        </div>
+
+        <div class="card trust-card">
+          <div class="trust-icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3>Atendimento rápido</h3>
+          <p>Maioria dos consertos prontos no mesmo dia ou 24h.</p>
+        </div>
+
+        <div class="card trust-card">
+          <div class="trust-icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3>Orçamento transparente</h3>
+          <p>Você sabe o valor antes de aprovar. Sem surpresas.</p>
+        </div>
+
+        <div class="card trust-card">
+          <div class="trust-icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3>Técnico especializado</h3>
+          <p>Profissionais treinados e experientes em todas as marcas.</p>
+        </div>
+
+        <div class="card trust-card">
+          <div class="trust-icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3>Atendimento local</h3>
+          <p>Estamos perto de você. Fácil de chegar, fácil de resolver.</p>
+        </div>
+
+        <div class="card trust-card">
+          <div class="trust-icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <h3>Sem enrolação</h3>
+          <p>Atendimento direto e honesto. Resolvemos seu problema rápido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>O que nossos clientes dizem</h2>
+        <p>Veja a experiência de quem já consertou com a gente</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Quebrei a tela do meu celular e achei que ia demorar dias. Ficou pronto no mesmo dia! Super recomendo."</p>
+          <p class="testimonial-author">Maria S.</p>
+          <p class="testimonial-device">Celular Samsung</p>
+        </div>
+
+        <div class="card testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Minha TV não ligava mais. Orçamento pelo WhatsApp foi rápido e o preço justo. Voltou funcionando perfeitamente!"</p>
+          <p class="testimonial-author">João P.</p>
+          <p class="testimonial-device">TV LG 50"</p>
+        </div>
+
+        <div class="card testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Notebook estava muito lento. Trocaram o HD por SSD e agora parece novo. Ótimo atendimento!"</p>
+          <p class="testimonial-author">Ana C.</p>
+          <p class="testimonial-device">Notebook Dell</p>
+        </div>
+
+        <div class="card testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Atendimento excelente! Me explicaram tudo direitinho e o conserto ficou ótimo. Voltarei sempre que precisar."</p>
+          <p class="testimonial-author">Carlos R.</p>
+          <p class="testimonial-device">Celular iPhone</p>
+        </div>
+
+        <div class="card testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Pensei que meu notebook tinha queimado, mas era só a fonte. Consertaram rápido e barato. Muito obrigado!"</p>
+          <p class="testimonial-author">Fernanda L.</p>
+          <p class="testimonial-device">Notebook Acer</p>
+        </div>
+
+        <div class="card testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"A garantia de 90 dias me deu confiança. Tive um probleminha depois e resolveram na hora, sem custo."</p>
+          <p class="testimonial-author">Roberto M.</p>
+          <p class="testimonial-device">Celular Motorola</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>Dúvidas Frequentes</h2>
+        <p>Respostas para as perguntas mais comuns</p>
+      </div>
+
+      <div style="max-width: 700px; margin: 0 auto;">
+        <div class="faq-item">
+          <button class="faq-question">
+            Tem garantia no serviço?
+            <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            Sim! Todos os nossos serviços têm <strong><span id="warrantyFaq">90</span> dias de garantia</strong>. Se o problema voltar nesse período, consertamos novamente sem custo adicional.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Quanto tempo demora o conserto?
+            <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            A maioria dos consertos fica pronta <strong>no mesmo dia ou em até 24 horas</strong>. Casos mais complexos podem levar até 3 dias úteis. Sempre informamos o prazo no orçamento.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Como funciona o orçamento?
+            <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            O orçamento é <strong>grátis e sem compromisso</strong>. Você pode enviar as informações pelo WhatsApp ou formulário. Avaliamos o problema e informamos o valor. Só executamos o serviço após sua aprovação.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Vocês atendem na minha região?
+            <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            Atendemos <strong><span id="faqCity">São Paulo</span></strong> e região (<span id="faqRegion">Grande São Paulo</span>). Nosso horário de funcionamento é <span id="faqHours">Seg a Sex: 8h às 18h | Sáb: 8h às 13h</span>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Quais formas de pagamento vocês aceitam?
+            <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            Aceitamos <strong>Pix, dinheiro, cartão de débito e crédito</strong> (em até 3x sem juros). Consulte condições especiais para valores maiores.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulário de Orçamento -->
+  <section class="quote-section" id="orcamento">
+    <div class="container">
+      <div class="section-title">
+        <h2>Peça seu Orçamento Grátis</h2>
+        <p>Preencha o formulário e a gente te responde rapidinho no WhatsApp</p>
+      </div>
+
+      <div class="quote-form-container">
+        <form id="quoteForm" class="card" style="padding: 2rem;">
+          <!-- Honeypot anti-spam -->
+          <div class="honeypot">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="name">Seu nome *</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Digite seu nome" required>
+            <span class="form-error" id="nameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="deviceType">Tipo de aparelho *</label>
+            <select id="deviceType" name="deviceType" class="form-select" required>
+              <option value="">Selecione o aparelho</option>
+              <option value="Celular">Celular</option>
+              <option value="TV">TV</option>
+              <option value="Notebook">Notebook</option>
+              <option value="Tablet">Tablet</option>
+              <option value="Outro">Outro</option>
+            </select>
+            <span class="form-error" id="deviceTypeError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="problem">Qual o problema? *</label>
+            <textarea id="problem" name="problem" class="form-textarea" placeholder="Descreva o problema do seu aparelho..." required></textarea>
+            <span class="form-hint">Ex: "Tela quebrada", "Não liga", "Muito lento"</span>
+            <span class="form-error" id="problemError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="neighborhood">Bairro / Região (opcional)</label>
+            <input type="text" id="neighborhood" name="neighborhood" class="form-input" placeholder="Seu bairro ou região">
+            <span class="form-error" id="neighborhoodError"></span>
+          </div>
+
+          <button type="submit" class="btn btn-whatsapp btn-lg btn-block">
+            <svg class="icon" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enviar e Abrir WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h3 id="footerBusinessName">TechFix Assistência</h3>
+          <p>Assistência técnica especializada em celulares, TVs e notebooks.</p>
+          <p style="margin-top: 1rem;">
+            <a href="#" id="footerWhatsApp" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+              <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Falar no WhatsApp
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <h3>Localização</h3>
+          <p id="footerLocation">São Paulo - Centro</p>
+          <p id="footerHours">Seg a Sex: 8h às 18h | Sáb: 8h às 13h</p>
+        </div>
+
+        <div>
+          <h3>Links</h3>
+          <p><a href="#problemas">Problemas</a></p>
+          <p><a href="#servicos">Serviços</a></p>
+          <p><a href="#orcamento">Orçamento</a></p>
+          <p><a href="#faq">Dúvidas</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 <span id="footerCopyright">TechFix Assistência</span>. Todos os direitos reservados.</p>
+        <div class="footer-links">
+          <a href="privacidade.html">Política de Privacidade</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <a href="#" class="whatsapp-float" id="floatWhatsApp" aria-label="Abrir WhatsApp">
+    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    /**
+     * Site de Assistência Técnica - Arquivo Único (Standalone)
+     * Mobile-first, sem dependências externas
+     */
+
+    // ============================================
+    // CONFIGURAÇÃO - Edite aqui seus dados
+    // ============================================
+    const CONFIG = {
+      // WhatsApp (apenas números, com código do país)
+      whatsappNumber: '5511999999999', // {telefone_whatsapp}
+      
+      // Localização
+      city: 'São Paulo', // {cidade}
+      neighborhood: 'Centro', // {bairro}
+      region: 'Grande São Paulo', // {região}
+      
+      // Horários
+      businessHours: 'Seg a Sex: 8h às 18h | Sáb: 8h às 13h',
+      
+      // Nome do negócio
+      businessName: 'TechFix Assistência',
+      
+      // Garantia (em dias)
+      warrantyDays: 90,
+    };
+
+    // ============================================
+    // FUNÇÕES UTILITÁRIAS
+    // ============================================
+
+    function buildWhatsAppUrl(message) {
+      const encoded = encodeURIComponent(message);
+      return `https://wa.me/${CONFIG.whatsappNumber}?text=${encoded}`;
+    }
+
+    function buildQuoteMessage(data) {
+      let message = `Olá! Quero um orçamento.\n`;
+      message += `Meu nome: ${data.name}\n`;
+      message += `Aparelho: ${data.deviceType}\n`;
+      message += `Problema: ${data.problem}`;
+      
+      if (data.neighborhood) {
+        message += `\nBairro/Região: ${data.neighborhood}`;
+      }
+      
+      return message;
+    }
+
+    function validateForm(data) {
+      const errors = {};
+      
+      if (!data.name || data.name.trim().length < 2) {
+        errors.name = 'Digite seu nome (mínimo 2 caracteres)';
+      } else if (data.name.length > 100) {
+        errors.name = 'Nome muito longo';
+      }
+      
+      if (!data.deviceType) {
+        errors.deviceType = 'Selecione o tipo de aparelho';
+      }
+      
+      if (!data.problem || data.problem.trim().length < 5) {
+        errors.problem = 'Descreva o problema (mínimo 5 caracteres)';
+      } else if (data.problem.length > 500) {
+        errors.problem = 'Descrição muito longa';
+      }
+      
+      if (data.neighborhood && data.neighborhood.length > 100) {
+        errors.neighborhood = 'Texto muito longo';
+      }
+      
+      return {
+        valid: Object.keys(errors).length === 0,
+        errors,
+      };
+    }
+
+    // ============================================
+    // INICIALIZAÇÃO
+    // ============================================
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updatePlaceholders();
+      setupMobileMenu();
+      setupWhatsAppButtons();
+      setupQuoteForm();
+      setupFAQ();
+    });
+
+    function updatePlaceholders() {
+      // Business name
+      const businessNameEls = document.querySelectorAll('#businessName, #footerBusinessName, #footerCopyright');
+      businessNameEls.forEach(el => el.textContent = CONFIG.businessName);
+      
+      // City
+      const cityEls = document.querySelectorAll('#heroCity, #faqCity');
+      cityEls.forEach(el => el.textContent = CONFIG.city);
+      
+      // Region
+      const regionEl = document.getElementById('faqRegion');
+      if (regionEl) regionEl.textContent = CONFIG.region;
+      
+      // Warranty
+      const warrantyEls = document.querySelectorAll('#warrantyBadge, #warrantyTrust, #warrantyFaq');
+      warrantyEls.forEach(el => el.textContent = CONFIG.warrantyDays);
+      
+      // Hours
+      const hoursEls = document.querySelectorAll('#faqHours, #footerHours');
+      hoursEls.forEach(el => el.textContent = CONFIG.businessHours);
+      
+      // Footer location
+      const footerLocation = document.getElementById('footerLocation');
+      if (footerLocation) footerLocation.textContent = `${CONFIG.city} - ${CONFIG.neighborhood}`;
+    }
+
+    function setupMobileMenu() {
+      const btn = document.getElementById('mobileMenuBtn');
+      const nav = document.getElementById('mobileNav');
+      
+      if (btn && nav) {
+        btn.addEventListener('click', () => {
+          nav.classList.toggle('active');
+        });
+
+        nav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            nav.classList.remove('active');
+          });
+        });
+      }
+    }
+
+    function setupWhatsAppButtons() {
+      const defaultMessage = `Olá! Vi o site e gostaria de mais informações sobre os serviços de assistência técnica.`;
+      const defaultUrl = buildWhatsAppUrl(defaultMessage);
+
+      // Botões genéricos
+      ['headerWhatsApp', 'mobileWhatsApp', 'heroWhatsApp', 'floatWhatsApp', 'footerWhatsApp'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = defaultUrl;
+      });
+
+      // Botões de problema específico
+      document.querySelectorAll('.problem-whatsapp').forEach(btn => {
+        const problem = btn.dataset.problem;
+        if (problem) {
+          const message = `Olá! Preciso de ajuda com: ${problem}`;
+          btn.href = buildWhatsAppUrl(message);
+        }
+      });
+    }
+
+    function setupQuoteForm() {
+      const form = document.getElementById('quoteForm');
+      if (!form) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Honeypot check
+        const honeypot = document.getElementById('website');
+        if (honeypot && honeypot.value) {
+          console.log('Spam detected');
+          return;
+        }
+
+        const data = {
+          name: document.getElementById('name').value,
+          deviceType: document.getElementById('deviceType').value,
+          problem: document.getElementById('problem').value,
+          neighborhood: document.getElementById('neighborhood').value,
+        };
+
+        clearErrors();
+
+        const validation = validateForm(data);
+        if (!validation.valid) {
+          showErrors(validation.errors);
+          return;
+        }
+
+        const message = buildQuoteMessage(data);
+        const url = buildWhatsAppUrl(message);
+        window.open(url, '_blank');
+      });
+    }
+
+    function clearErrors() {
+      document.querySelectorAll('.form-error').forEach(el => {
+        el.textContent = '';
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.form-group').forEach(el => {
+        el.classList.remove('has-error');
+      });
+    }
+
+    function showErrors(errors) {
+      Object.keys(errors).forEach(field => {
+        const errorEl = document.getElementById(`${field}Error`);
+        if (errorEl) {
+          errorEl.textContent = errors[field];
+          errorEl.classList.add('active');
+          errorEl.closest('.form-group')?.classList.add('has-error');
+        }
+      });
+    }
+
+    function setupFAQ() {
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          const isOpen = btn.classList.contains('active');
+          
+          // Close all
+          document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('active'));
+          document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('active'));
+          
+          // Open clicked if it was closed
+          if (!isOpen) {
+            btn.classList.add('active');
+            answer.classList.add('active');
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
